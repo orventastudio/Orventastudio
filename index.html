@@ -198,21 +198,32 @@
     .preloader-logo-video {
       position: absolute;
       z-index: 0;
-      width: max(140vw, 140vh);
+      width: min(78vw, 820px);
       aspect-ratio: 1;
       left: 50%;
       top: 50%;
       opacity: .42;
+      border: 1px solid rgba(124,92,255,.2);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 39%, rgba(0,209,178,.08) 40%, transparent 41%),
+        radial-gradient(circle, rgba(124,92,255,.2), transparent 68%);
       pointer-events: none;
       animation: preloaderLogoVideo 9s cubic-bezier(.45, 0, .55, 1) infinite;
     }
 
-    .preloader-logo-video img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      filter: brightness(.42) contrast(1.3) saturate(1.05) drop-shadow(0 0 30px rgba(88, 194, 255, .38));
+    .preloader-logo-video::before,
+    .preloader-logo-video::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(0,209,178,.18);
+      border-radius: 50%;
+    }
+
+    .preloader-logo-video::after {
+      inset: 25%;
+      border-color: rgba(255,191,71,.16);
     }
 
     .preloader-inner {
@@ -246,17 +257,26 @@
       place-items: center;
       border-radius: 16px;
       overflow: hidden;
-      background: rgba(255, 255, 255, .96);
-      color: #06060b;
+      border: 1px solid rgba(255, 255, 255, .65);
+      background: linear-gradient(145deg, #201a38, #090910);
+      color: #fff;
       font-weight: 900;
       animation: preloaderPulse 2s ease-in-out infinite;
     }
 
-    .preloader-mark img {
+    .brand-glyph {
+      display: grid;
+      place-items: center;
       width: 100%;
       height: 100%;
-      display: block;
-      object-fit: cover;
+      font-family: "Sora", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -.12em;
+      background: linear-gradient(135deg, #fff 15%, #c5b7ff 55%, var(--brand-2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
     .preloader-text span {
@@ -331,7 +351,7 @@
       transform: scaleX(0);
       background: linear-gradient(90deg, var(--gold), var(--brand), var(--brand-2));
       box-shadow: 0 0 16px rgba(255, 191, 71, .55);
-      animation: preloaderLoad 2.4s cubic-bezier(.65, 0, .35, 1) forwards;
+      animation: preloaderLoad 1.7s cubic-bezier(.65, 0, .35, 1) forwards;
     }
 
     @keyframes preloaderLoad {
@@ -389,7 +409,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #000;
+      background: var(--gold);
       box-shadow:
         0 0 10px rgba(255, 191, 71, .9),
         0 0 25px rgba(255, 191, 71, .55);
@@ -523,16 +543,14 @@
       place-items: center;
       border-radius: 16px;
       overflow: hidden;
-      background: #fff;
+      border: 1px solid rgba(255,255,255,.35);
+      background: linear-gradient(145deg, #201a38, #090910);
       font-weight: 900;
       animation: pulse 3.5s ease-in-out infinite, brandRgbGlow 5s linear infinite;
     }
 
-    .logo-mark img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
+    .logo-mark .brand-glyph {
+      font-size: 1.45rem;
     }
 
     @keyframes pulse {
@@ -545,9 +563,8 @@
     }
 
     @keyframes brandRgbGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(255, 65, 108, .55); }
-      33% { box-shadow: 0 0 16px rgba(124, 92, 255, .65); }
-      66% { box-shadow: 0 0 16px rgba(0, 209, 178, .6); }
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 191, 71, .35); }
+      50% { box-shadow: 0 0 18px rgba(124, 92, 255, .48); }
     }
 
     .nav-links {
@@ -594,12 +611,55 @@
       display: none;
       width: 48px;
       height: 48px;
+      place-items: center;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(255,255,255,.05);
       color: #fff;
-      font-size: 1.2rem;
-      cursor: none;
+    }
+
+    .menu-lines,
+    .menu-lines::before,
+    .menu-lines::after {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .25s ease, top .25s ease;
+    }
+
+    .menu-lines {
+      position: relative;
+    }
+
+    .menu-lines::before,
+    .menu-lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-lines::before {
+      top: -6px;
+    }
+
+    .menu-lines::after {
+      top: 6px;
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-lines {
+      background: transparent;
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-lines::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .menu-btn[aria-expanded="true"] .menu-lines::after {
+      top: 0;
+      transform: rotate(-45deg);
     }
 
     .mobile-menu {
@@ -876,209 +936,263 @@
       to { transform: translate3d(-50%, 0, 0); }
     }
 
-    /* Smooth scroll animations */
+    /* Scroll reveals */
     .scroll-smooth {
       opacity: 0;
       transform: translate3d(0, 45px, 0);
-      will-change: transform, opacity;
-      animation: smoothUp .9s cubic-bezier(.16, 1, .3, 1) forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
     }
 
-    @keyframes smoothUp {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+    .scroll-smooth.is-visible,
+    .scroll-smooth-left.is-visible,
+    .scroll-smooth-right.is-visible,
+    .scroll-smooth-scale.is-visible {
+      opacity: 1;
+      transform: none;
     }
 
     .scroll-smooth-left {
       opacity: 0;
       transform: translate3d(-55px, 0, 0);
-      will-change: transform, opacity;
-      animation: smoothLeft .9s cubic-bezier(.16, 1, .3, 1) forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-
-    @keyframes smoothLeft {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
     }
 
     .scroll-smooth-right {
       opacity: 0;
       transform: translate3d(55px, 0, 0);
-      will-change: transform, opacity;
-      animation: smoothRight .9s cubic-bezier(.16, 1, .3, 1) forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-
-    @keyframes smoothRight {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
     }
 
     .scroll-smooth-scale {
       opacity: 0;
       transform: scale(.94);
-      will-change: transform, opacity;
-      animation: smoothScale 1s cubic-bezier(.16, 1, .3, 1) forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
     }
 
-    @keyframes smoothScale {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @supports not (animation-timeline: view()) {
-      .scroll-smooth,
-      .scroll-smooth-left,
-      .scroll-smooth-right,
-      .scroll-smooth-scale {
-        opacity: 1;
-        transform: none;
-        animation: none;
-      }
-    }
-
-    /* WHAT WE DO */
+    /* Services */
     .services-layout {
+      position: relative;
+    }
+
+    .services-intro {
+      position: relative;
       display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      gap: 24px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.1fr) minmax(240px, .7fr);
+      align-items: end;
+      gap: 50px;
+      margin-bottom: 55px;
+      padding: 26px 0 42px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .services-left {
-      position: sticky;
-      top: 130px;
-      align-self: start;
-      padding: 45px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(124,92,255,.2), transparent 45%),
-        radial-gradient(circle at 80% 90%, rgba(255,191,71,.1), transparent 45%),
-        var(--surface);
-      overflow: hidden;
+    .services-intro h2 {
+      max-width: 760px;
+      font-size: clamp(2.7rem, 6vw, 5rem);
     }
 
-    .services-left h2 {
-      font-size: clamp(2.2rem, 4.5vw, 3.3rem);
-      margin-bottom: 20px;
+    .services-intro > div:first-child {
+      position: relative;
+      z-index: 1;
     }
 
-    .services-left p {
+    .services-intro p {
+      position: relative;
+      z-index: 1;
       color: var(--muted);
-      margin-bottom: 32px;
+      font-size: 1.04rem;
     }
 
-    .service-list {
-      display: grid;
-      gap: 14px;
+    .services-orbit {
+      position: absolute;
+      z-index: 0;
+      top: -145px;
+      right: -50px;
+      width: clamp(240px, 30vw, 390px);
+      aspect-ratio: 1;
+      opacity: .9;
+      pointer-events: none;
+      animation: orbitTurn 28s linear infinite;
     }
 
-    .service-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 18px 20px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(255,255,255,.03);
-      transition: transform .25s cubic-bezier(.16, 1, .3, 1), border-color .25s ease, background .25s ease;
-      will-change: transform;
+    .services-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(255, 191, 71, .72);
+      border-top-color: rgba(255, 191, 71, .9);
+      border-right-color: rgba(57, 224, 206, .88);
+      border-left-color: rgba(166, 119, 255, .9);
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      clip-path: inset(0 0 48% 0);
+      filter: drop-shadow(0 0 10px rgba(124, 92, 255, .42));
     }
 
-    .service-row:hover {
-      transform: translate3d(8px, 0, 0);
-      border-color: rgba(255,191,71,.45);
-      background: rgba(255,191,71,.07);
+    .services-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-top-color: rgba(57, 224, 206, .72);
+      border-left-color: rgba(255, 135, 192, .7);
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      clip-path: inset(0 0 48% 0);
+      filter: drop-shadow(0 0 8px rgba(57, 224, 206, .3));
+      animation: orbitTurn 19s linear infinite reverse;
     }
 
-    .service-row span:first-child {
-      font-weight: 700;
-    }
-
-    .service-row span:last-child {
-      color: var(--gold);
-      font-weight: 800;
+    @keyframes orbitTurn {
+      to { transform: rotate(360deg); }
     }
 
     .services-right {
       display: grid;
-      gap: 24px;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      grid-template-rows: repeat(2, minmax(270px, auto)) minmax(220px, auto);
+      gap: 18px;
+    }
+
+    .service-feature:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      min-height: 558px;
+      justify-content: center;
+    }
+
+    .service-feature:nth-child(4) {
+      grid-column: 1 / -1;
+      min-height: 220px;
     }
 
     .service-feature {
       position: relative;
+      isolation: isolate;
       overflow: hidden;
-      padding: 42px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 34px;
       border: 1px solid var(--border);
-      border-radius: 28px;
-      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s ease, box-shadow .3s ease;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 100% 0, var(--service-glow), transparent 48%),
+        linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      transition: transform .45s cubic-bezier(.16, 1, .3, 1), border-color .35s ease, box-shadow .35s ease, background-color .35s ease;
       backface-visibility: hidden;
     }
 
+    .service-feature:nth-child(4n + 1) {
+      --service-accent: rgba(178, 145, 255, .86);
+      --service-glow: rgba(124, 92, 255, .18);
+    }
+
+    .service-feature:nth-child(4n + 2) {
+      --service-accent: rgba(68, 224, 207, .86);
+      --service-glow: rgba(0, 209, 178, .15);
+    }
+
+    .service-feature:nth-child(4n + 3) {
+      --service-accent: rgba(255, 144, 190, .86);
+      --service-glow: rgba(255, 99, 164, .14);
+    }
+
+    .service-feature:nth-child(4n + 4) {
+      --service-accent: rgba(255, 199, 101, .9);
+      --service-glow: rgba(255, 177, 64, .14);
+    }
+
+    .service-feature::before,
+    .service-feature::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid var(--service-accent);
+      border-bottom: 0;
+      border-radius: 100% 100% 0 0;
+      box-shadow: 0 0 22px -12px var(--service-accent), inset 0 12px 22px -20px var(--service-accent);
+      transform-origin: center bottom;
+    }
+
+    .service-feature::before {
+      top: 0;
+      right: 12px;
+      width: clamp(170px, 22vw, 260px);
+      height: clamp(85px, 11vw, 130px);
+      opacity: .72;
+      animation: serviceArcDrift 9s ease-in-out infinite alternate;
+      transition: transform .55s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
+    }
+
+    .service-feature::after {
+      top: 24px;
+      right: 42px;
+      width: clamp(120px, 16vw, 190px);
+      height: clamp(60px, 8vw, 95px);
+      opacity: .5;
+      animation: serviceArcDrift 12s ease-in-out -4s infinite alternate-reverse;
+      transition: transform .6s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
+    }
+
+    @keyframes serviceArcDrift {
+      from { transform: translate3d(8px, 0, 0) rotate(-4deg); }
+      to { transform: translate3d(-5px, 7px, 0) rotate(4deg); }
+    }
+
     .service-feature:hover {
-      transform: translate3d(0, -10px, 0);
-      border-color: rgba(124,92,255,.5);
-      box-shadow: var(--shadow);
+      transform: translate3d(0, -7px, 0);
+      border-color: var(--service-accent);
+      box-shadow: 0 22px 60px var(--service-glow);
+    }
+
+    .service-feature:hover::before {
+      transform: translate3d(-4px, 7px, 0) scale(1.08);
+      opacity: 1;
+    }
+
+    .service-feature:hover::after {
+      transform: translate3d(5px, 3px, 0) scale(1.12);
+      opacity: .9;
+    }
+
+    .service-index {
+      position: absolute;
+      top: 25px;
+      right: 28px;
+      color: rgba(255,255,255,.58);
+      font-family: "Sora", sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      z-index: 2;
+    }
+
+    .service-kicker {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 14px;
+      color: var(--service-accent, var(--brand-2));
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
     }
 
     .service-feature h3 {
-      font-size: 1.55rem;
-      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      max-width: 400px;
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      margin-bottom: 12px;
     }
 
     .service-feature p {
+      position: relative;
+      z-index: 1;
       color: var(--muted);
-      max-width: 520px;
-    }
-
-    .service-number {
-      position: absolute;
-      top: 28px;
-      right: 32px;
-      font-family: "Sora", sans-serif;
-      font-size: 4.2rem;
-      font-weight: 800;
-      color: rgba(255,255,255,.06);
-      pointer-events: none;
-    }
-
-    .feature-icon {
-      width: 64px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 28px;
-      border: 1px solid rgba(124,92,255,.35);
-      border-radius: 20px;
-      background: rgba(124,92,255,.15);
-      font-size: 1.7rem;
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1), background .3s ease;
-      will-change: transform;
-    }
-
-    .service-feature:hover .feature-icon {
-      transform: translate3d(0, -6px, 0) scale(1.08);
-      background: rgba(124,92,255,.28);
+      max-width: 480px;
+      font-size: .94rem;
     }
 
     /* TESTIMONIALS */
@@ -1340,22 +1454,21 @@
       gap: 16px;
     }
 
-    .info-icon {
-      flex: 0 0 auto;
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(124,92,255,.3);
-      border-radius: 16px;
-      background: rgba(124,92,255,.14);
-      transition: transform .25s cubic-bezier(.16, 1, .3, 1), background .25s ease;
-      will-change: transform;
+    .info-label {
+      flex: 0 0 58px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255,191,71,.55);
+      color: var(--gold);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-align: center;
+      transition: transform .25s cubic-bezier(.16, 1, .3, 1), border-color .25s ease;
     }
 
-    .info-row:hover .info-icon {
-      transform: translate3d(0, -4px, 0) scale(1.06);
-      background: rgba(124,92,255,.25);
+    .info-row:hover .info-label {
+      transform: translate3d(0, -3px, 0);
+      border-color: var(--brand-2);
     }
 
     .info-row strong {
@@ -1474,6 +1587,19 @@
       color: var(--brand-2);
       font-weight: 600;
       animation: successIn .35s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .form-feedback {
+      min-height: 1.5em;
+      margin-top: 14px;
+      color: #ff9a9a;
+      font-size: .9rem;
+    }
+
+    .form-submit:disabled {
+      cursor: wait;
+      opacity: .7;
+      transform: none;
     }
 
     @keyframes successIn {
@@ -1595,17 +1721,13 @@
       .scroll-smooth-scale {
         opacity: 1 !important;
         transform: none !important;
-        animation: none !important;
+        transition: none !important;
       }
     }
 
     @media (max-width: 1080px) {
-      .services-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .services-left {
-        position: static;
+      .services-right {
+        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
       }
 
       .testimonial-layout {
@@ -1620,8 +1742,20 @@
     @media (max-width: 980px) {
       .hero-grid,
       .faq-wrap,
-      .contact-grid {
+      .contact-grid,
+      .services-intro {
         grid-template-columns: 1fr;
+      }
+
+      .services-intro {
+        gap: 18px;
+        margin-bottom: 30px;
+      }
+
+      .services-orbit {
+        top: -70px;
+        right: -40px;
+        opacity: .6;
       }
 
       .testimonial-layout,
@@ -1677,8 +1811,24 @@
       }
 
       .form-row,
-      .footer-grid {
+      .footer-grid,
+      .services-right {
         grid-template-columns: 1fr;
+      }
+
+      .services-right {
+        grid-template-rows: auto;
+      }
+
+      .service-feature:first-child {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 340px;
+      }
+
+      .service-feature:nth-child(4) {
+        grid-column: auto;
+        min-height: 270px;
       }
 
       .hero-stats {
@@ -1693,21 +1843,21 @@
         padding: 60px 25px;
       }
     }
-  </style>
+
+
+</style>
 </head>
 
 <body class="loading">
   <div class="preloader" id="preloader">
-    <div class="preloader-logo-video" aria-hidden="true">
-      <img src="assets/oventa-logo.png" alt="">
-    </div>
+    <div class="preloader-logo-video" aria-hidden="true"></div>
     <div class="preloader-inner">
       <div class="preloader-logo">
         <span class="preloader-mark">
-          <img src="assets/oventa-logo.png" alt="Orventa Studio logo">
+          <span class="brand-glyph" aria-hidden="true">O</span>
         </span>
         <span class="preloader-text">
-          <span>O</span><span>V</span><span>E</span><span>N</span><span>T</span><span>A</span>
+          <span>O</span><span>R</span><span>V</span><span>E</span><span>N</span><span>T</span><span>A</span>
           <span>&nbsp;</span>
           <span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span>
         </span>
@@ -1717,7 +1867,7 @@
         <span></span>
       </div>
 
-      <p class="preloader-status">Loading experience</p>
+      
     </div>
   </div>
 
@@ -1733,7 +1883,7 @@
   <header id="header">
     <div class="container nav">
       <a href="#home" class="logo">
-        <span class="logo-mark"><img src="assets/oventa-logo.png" alt=""></span>
+        <span class="logo-mark"><span class="brand-glyph" aria-hidden="true">O</span></span>
         <span class="logo-name">
           <span class="logo-name-primary">Orventa</span>
           <span class="logo-name-secondary">Studio</span>
@@ -1750,7 +1900,9 @@
 
       <div class="nav-cta">
         <a href="#contact" class="btn btn-primary">Start a Project</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <span class="menu-lines" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -1819,12 +1971,12 @@
               <div class="mock-button"></div>
             </div>
           </div>
-          <div class="floating-badge">⚡ Built for speed & conversions</div>
+          <div class="floating-badge">Built for speed & conversions</div>
         </div>
       </div>
     </section>
 
-    <section class="marquee" aria-label="Technologies and platforms">
+    <section class="marquee scroll-smooth" aria-label="Technologies and platforms">
       <div class="marquee-track">
         <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span>
         <span>WordPress</span><span>Shopify</span><span>UI/UX</span><span>SEO</span>
@@ -1836,50 +1988,19 @@
     <section class="section" id="services">
       <div class="container">
         <div class="services-layout">
-          <div class="services-left scroll-smooth-left">
-            <span class="eyebrow">What we do</span>
-            <h2>
-              Digital services built to
-              <span class="gradient-text">scale your brand</span>
-            </h2>
-
-            <p>
-              We combine strategy, premium design, and clean development to create websites that
-              build trust and turn attention into action.
-            </p>
-
-            <div class="service-list">
-              <div class="service-row">
-                <span>UI/UX Design</span>
-                <span>01</span>
-              </div>
-              <div class="service-row">
-                <span>Web Development</span>
-                <span>02</span>
-              </div>
-              <div class="service-row">
-                <span>E-commerce</span>
-                <span>03</span>
-              </div>
-              <div class="service-row">
-                <span>SEO & Speed</span>
-                <span>04</span>
-              </div>
-              <div class="service-row">
-                <span>Landing Pages</span>
-                <span>05</span>
-              </div>
+          <div class="services-intro scroll-smooth">
+            <div>
+              <span class="eyebrow">What we do</span>
+              <h2>Big ideas, <span class="gradient-text">beautifully built.</span></h2>
             </div>
-
-            <a href="#contact" class="btn btn-primary" style="margin-top:35px;">
-              Discuss Your Project
-            </a>
+            <p>Thoughtful design and sharp engineering, shaped around the next stage of your business.</p>
+            <div class="services-orbit" aria-hidden="true"></div>
           </div>
 
           <div class="services-right">
             <article class="service-feature scroll-smooth">
-              <div class="service-number">01</div>
-              <div class="feature-icon">🎨</div>
+              <span class="service-index">01 / STRATEGY</span>
+              <span class="service-kicker">Make a first impression</span>
               <h3>Premium UI/UX & Brand Websites</h3>
               <p>
                 We design clean, conversion-focused websites that make your business look credible,
@@ -1888,8 +2009,8 @@
             </article>
 
             <article class="service-feature scroll-smooth">
-              <div class="service-number">02</div>
-              <div class="feature-icon">💻</div>
+              <span class="service-index">02 / BUILD</span>
+              <span class="service-kicker">Made to move</span>
               <h3>Fast Custom Development</h3>
               <p>
                 Responsive, secure, and scalable websites built with clean HTML, CSS, JavaScript,
@@ -1898,8 +2019,8 @@
             </article>
 
             <article class="service-feature scroll-smooth-scale">
-              <div class="service-number">03</div>
-              <div class="feature-icon">🛒</div>
+              <span class="service-index">03 / COMMERCE</span>
+              <span class="service-kicker">Turn visits into value</span>
               <h3>E-commerce That Sells</h3>
               <p>
                 High-converting online stores with smooth product discovery, strong product pages,
@@ -1908,8 +2029,8 @@
             </article>
 
             <article class="service-feature scroll-smooth-scale">
-              <div class="service-number">04</div>
-              <div class="feature-icon">🚀</div>
+              <span class="service-index">04 / GROWTH</span>
+              <span class="service-kicker">Built for momentum</span>
               <h3>Landing Pages & Growth</h3>
               <p>
                 Focused landing pages for launches, ads, and lead generation—designed to turn
@@ -1921,7 +2042,7 @@
       </div>
     </section>
 
-    <section class="section" id="testimonials">
+    <!-- <section class="section" id="testimonials">
       <div class="container">
         <div class="scroll-smooth" style="margin-bottom:70px;">
           <span class="eyebrow">Client love</span>
@@ -1985,7 +2106,7 @@
           </article>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <section class="section" id="pricing">
       <div class="container">
@@ -2004,7 +2125,7 @@
         <div class="pricing-preview scroll-smooth-scale">
           <div class="pricing-preview-card">
             <span class="pricing-badge">Starting at</span>
-            <h3>₹50,000</h3>
+            <h3>₹9,999</h3>
             <p>
               Professional websites designed to build trust, attract customers, and grow your
               business online.
@@ -2144,15 +2265,15 @@
 
             <div class="contact-info">
               <div class="info-row">
-                <div class="info-icon">📧</div>
+                <div class="info-label" aria-hidden="true">EMAIL</div>
                 <div>
                   <strong>Email</strong>
-                  <a href="mailto:pujaeshwar@gmail.com">pujaeshwar@gmail.com</a>
+                  <a href="mailto:Orventastudio@gmail.com">Orventastudio@gmail.com</a>
                 </div>
               </div>
 
               <div class="info-row">
-                <div class="info-icon">📞</div>
+                <div class="info-label" aria-hidden="true">CALL</div>
                 <div>
                   <strong>Phone</strong>
                   <a href="tel:+919666391955">+91 96663 91955</a>
@@ -2160,7 +2281,7 @@
               </div>
 
               <div class="info-row">
-                <div class="info-icon">📍</div>
+                <div class="info-label" aria-hidden="true">WORLD</div>
                 <div>
                   <strong>Location</strong>
                   <span>Remote-first, serving clients worldwide</span>
@@ -2168,7 +2289,7 @@
               </div>
 
               <div class="info-row">
-                <div class="info-icon">🕒</div>
+                <div class="info-label" aria-hidden="true">HOURS</div>
                 <div>
                   <strong>Working hours</strong>
                   <span>Monday–Saturday, 10:00 AM–7:00 PM IST</span>
@@ -2219,7 +2340,7 @@
               <p class="error">Please describe your project in at least 10 characters.</p>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">
+            <button type="submit" class="btn btn-primary form-submit" style="width:100%;">
               Send Message
             </button>
 
@@ -2228,8 +2349,9 @@
             </p>
 
             <div class="success" id="successMessage" role="status">
-              ✅ Thank you! Your message has been sent. We’ll contact you soon.
+              Thank you! Your message has been sent. We’ll contact you soon.
             </div>
+            <p class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -2256,10 +2378,10 @@
 
   <footer>
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid scroll-smooth">
         <div>
           <a href="#home" class="logo">
-            <span class="logo-mark"><img src="assets/oventa-logo.png" alt=""></span>
+            <span class="logo-mark"><span class="brand-glyph" aria-hidden="true">O</span></span>
             <span class="logo-name">
               <span class="logo-name-primary">Orventa</span>
               <span class="logo-name-secondary">Studio</span>
@@ -2293,14 +2415,14 @@
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:pujaeshwar@gmail.com">pujaeshwar@gmail.com</a></li>
+            <li><a href="mailto:Orventastudio@gmail.com">Orventastudio@gmail.com</a></li>
             <li><a href="tel:+919666391955">+91 96663 91955</a></li>
             <li>Mon–Sat, 10 AM–7 PM IST</li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-bottom scroll-smooth-scale">
         <span>© <span id="year"></span> Orventa Studio. All rights reserved.</span>
         <span>Privacy Policy · Terms · Sitemap</span>
       </div>
@@ -2311,17 +2433,16 @@
     // Starting animation
     const preloader = document.getElementById("preloader");
 
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        preloader.classList.add("hidden");
-        document.body.classList.remove("loading");
-      }, 8000);
-    });
-
-    setTimeout(() => {
+    function hidePreloader() {
       preloader.classList.add("hidden");
       document.body.classList.remove("loading");
-    }, 10000);
+    }
+
+    let preloaderTimer = setTimeout(hidePreloader, 3500);
+    window.addEventListener("load", () => {
+      clearTimeout(preloaderTimer);
+      preloaderTimer = setTimeout(hidePreloader, 1700);
+    }, { once: true });
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -2335,16 +2456,35 @@
     menuBtn.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", isOpen);
-      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     });
 
     mobileMenu.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         mobileMenu.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-label", "Open menu");
       });
     });
+
+    // Reveal sections only when they enter the viewport.
+    const revealElements = document.querySelectorAll(
+      ".scroll-smooth, .scroll-smooth-left, .scroll-smooth-right, .scroll-smooth-scale"
+    );
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: .12, rootMargin: "0px 0px -30px 0px" });
+
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("is-visible"));
+    }
 
     // Fast, smooth golden cursor
     const cursor = document.getElementById("cursor");
@@ -2515,6 +2655,8 @@
     // Contact form validation
     const form = document.getElementById("contactForm");
     const successMessage = document.getElementById("successMessage");
+    const formFeedback = document.getElementById("formFeedback");
+    const submitButton = form.querySelector(".form-submit");
 
     const fields = {
       name: {
@@ -2550,8 +2692,10 @@
       });
     });
 
-    form.addEventListener("submit", event => {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+      successMessage.style.display = "none";
+      formFeedback.textContent = "";
 
       let isValid = true;
 
@@ -2570,13 +2714,42 @@
         return;
       }
 
-      successMessage.style.display = "block";
-      form.reset();
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
 
-      setTimeout(() => {
-        successMessage.style.display = "none";
-      }, 6000);
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "We couldn't send your message. Please try again.");
+        }
+
+        successMessage.style.display = "block";
+        form.reset();
+      } catch (error) {
+        formFeedback.textContent = error instanceof Error
+          ? error.message
+          : "We couldn't send your message. Please try again.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+      }
     });
+
+document.querySelectorAll(".orv-service-card").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+
+    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  });
+});
+
   </script>
 </body>
 </html>
