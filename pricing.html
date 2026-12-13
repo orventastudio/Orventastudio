@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | ORVENTA STUDIO</title>
+<meta name="description" content="Premium website design pricing by OVENTA STUDIO.">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #050b16;
+  --surface: #0c1728;
+  --text: #f4f9ff;
+  --muted: #9aacc2;
+  --blue: #64caff;
+  --blue2: #a4e5ff;
+  --border: rgba(130,205,255,.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+/* =========================
+   CINEMATIC INTRO
+========================= */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #09182b 0%, #040c18 48%, #010308 100%);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro.hide * {
+  animation-play-state: paused;
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: #36baff;
+  filter: blur(160px);
+  opacity: .10;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.intro-logo-video {
+  position: absolute;
+  z-index: 1;
+  width: max(140vw, 140vh);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: .42;
+  pointer-events: none;
+  animation: logoVideo 9s cubic-bezier(.45,0,.55,1) infinite;
+}
+
+.intro-logo-video::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 46%, rgba(3,12,26,.28) 68%, transparent 76%);
+}
+
+.intro-logo-video img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: brightness(.42) contrast(1.3) saturate(1.05) drop-shadow(0 0 30px rgba(88,194,255,.38));
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  text-align: center;
+  padding: 28px;
+}
+
+.intro-title {
+  font-family: Sora, sans-serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: white;
+  line-height: 1.05;
+  text-shadow: 0 4px 24px rgba(0,0,0,.9), 0 0 42px rgba(91,195,255,.8);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: textReveal 1s ease 1s forwards;
+}
+
+.intro-subtitle {
+  color: #d3f0ff;
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: .55em;
+  margin-top: 20px;
+  text-shadow: 0 2px 14px rgba(0,0,0,.95), 0 0 20px rgba(91,195,255,.55);
+  opacity: 0;
+  animation: textReveal 1s ease 1.6s forwards;
+}
+
+.intro-line {
+  height: 2px;
+  width: 0;
+  margin: 28px auto 0;
+  background: linear-gradient(90deg,transparent,#a9eaff,transparent);
+  box-shadow: 0 0 15px #5bcaff;
+  animation: lineReveal 1.4s ease 1.8s forwards;
+}
+
+.intro-loading {
+  margin-top: 28px;
+  color: #e3f6ff;
+  font-size: clamp(.85rem, 1.7vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.95);
+  opacity: 0;
+  animation: textReveal .4s ease 1s forwards;
+}
+
+.skip-intro {
+  position: absolute;
+  z-index: 3;
+  bottom: 35px;
+  right: 35px;
+  color: #b7ddf3;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(150,220,255,.25);
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.skip-intro:hover {
+  background: rgba(100,202,255,.18);
+  border-color: var(--blue);
+}
+
+@keyframes logoReveal {
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes textReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineReveal {
+  to { width: min(320px, 70vw); }
+}
+
+@keyframes glow {
+  from { transform: scale(.8); opacity: .1; }
+  to { transform: scale(1.3); opacity: .25; }
+}
+
+@keyframes logoVideo {
+  0% {
+    transform: translate(-50%, -50%) rotate(-7deg) scale(.82);
+    opacity: .34;
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(4deg) scale(1);
+    opacity: .46;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-2deg) scale(.92);
+    opacity: .38;
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(6deg) scale(1.05);
+    opacity: .44;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-7deg) scale(.82);
+    opacity: .34;
+  }
+}
+
+/* =========================
+   WEBSITE
+========================= */
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 35px 0;
+  margin-bottom: 65px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  font-family: Sora, sans-serif;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo-name {
+  display: grid;
+  gap: 5px;
+  line-height: 1;
+}
+
+.logo-name-primary {
+  background: linear-gradient(110deg, #fff 10%, #d7f2ff 55%, var(--blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(100,202,255,.2);
+  background-size: 250% 100%;
+  animation: brandRgbText 6s linear infinite;
+}
+
+.logo-name-secondary {
+  color: var(--blue);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+}
+
+.logo-mark {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  font-size: 22px;
+  animation: brandRgbGlow 5s linear infinite;
+}
+
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@keyframes brandRgbText {
+  to { background-position: 250% 0; }
+}
+
+@keyframes brandRgbGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255,65,108,.55); }
+  33% { box-shadow: 0 0 16px rgba(124,92,255,.65); }
+  66% { box-shadow: 0 0 16px rgba(0,209,255,.6); }
+}
+
+.back {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.back:hover {
+  color: white;
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: .2em;
+  font-size: .75rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+h1 {
+  font-family: Sora, sans-serif;
+  font-size: clamp(2.3rem,6vw,4.3rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.gradient {
+  background: linear-gradient(110deg,#fff,#75ceff,#a4e5ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.head p {
+  max-width: 650px;
+  color: var(--muted);
+  margin: auto;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.plan {
+  padding: 40px 30px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#101e32,#091322);
+  transition: .4s cubic-bezier(.16,1,.3,1);
+}
+
+.plan:hover {
+  transform: translateY(-10px);
+  border-color: rgba(100,202,255,.55);
+  box-shadow: 0 25px 70px rgba(20,130,210,.12);
+}
+
+.plan.featured {
+  border-color: rgba(100,202,255,.55);
+  background: radial-gradient(circle at top right,rgba(70,175,255,.15),transparent 55%),#0d1b2d;
+}
+
+.plan-badge {
+  display: inline-block;
+  background: linear-gradient(135deg,#a4e5ff,#50b9f5);
+  color: #04111e;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.plan h2 {
+  font-family: Sora,sans-serif;
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+}
+
+.plan-price {
+  font-family: Sora,sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.plan-price span {
+  font-family: Inter,sans-serif;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.plan-desc {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 25px;
+}
+
+.plan-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.plan-list li {
+  display: flex;
+  gap: 12px;
+  color: #b5c6d8;
+  font-size: .9rem;
+}
+
+.plan-list li::before {
+  content: "✓";
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-primary {
+  color: #06111e;
+  background: linear-gradient(135deg,#a4e5ff,#48b6f3);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(70,180,255,.2);
+}
+
+.note {
+  margin: 55px 0;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.note strong {
+  color: white;
+}
+
+@media(max-width:980px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body class="intro-active">
+
+<!-- CINEMATIC INTRO -->
+<div id="intro">
+  <canvas id="particles"></canvas>
+  <div class="intro-glow"></div>
+  <div class="intro-logo-video" aria-hidden="true">
+    <img src="assets/oventa-logo.png" alt="">
+  </div>
+
+  <div class="intro-content">
+    <div class="intro-title">ORVENTA</div>
+    <div class="intro-subtitle">S T U D I O</div>
+    <div class="intro-line"></div>
+    <div class="intro-loading">CREATING DIGITAL EXPERIENCES</div>
+  </div>
+
+  <button class="skip-intro" id="skipIntro">SKIP INTRO →</button>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div class="container">
+
+  <header class="top">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/oventa-logo.png" alt=""></span>
+      <span class="logo-name">
+        <span class="logo-name-primary">Oventa</span>
+        <span class="logo-name-secondary">Studio</span>
+      </span>
+    </a>
+
+    <a href="index.html" class="back">← Back to Home</a>
+  </header>
+
+  <section class="head">
+    <span class="eyebrow">OUR PRICING</span>
+    <h1>
+      Choose the perfect plan for
+      <span class="gradient">your business.</span>
+    </h1>
+    <p>
+      Transparent pricing with no hidden costs.
+      Premium, responsive websites designed around your business goals.
+    </p>
+  </section>
+
+  <section class="pricing-grid">
+
+    <div class="plan">
+      <h2>Starter Website</h2>
+      <div class="plan-price">₹9,999 <span>onwards</span></div>
+      <p class="plan-desc">
+        Perfect for small businesses, freelancers and personal brands.
+      </p>
+
+      <ul class="plan-list">
+        <li>Up to 5 pages</li>
+        <li>Mobile-friendly design</li>
+        <li>Basic SEO setup</li>
+        <li>Contact form</li>
+        <li>Social media links</li>
+        <li>Delivery in up to 2 weeks</li>
+      </ul>
+
+      <a href="index.html#contact" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <div class="plan featured">
+      <span class="plan-badge">MOST POPULAR</span>
+      <h2>Business Website</h2>
+      <div class="plan-price">₹24,999+ <span>onwards</span></div>
+      <p class="plan-desc">
+        For growing businesses that need a premium digital presence.
+      </p>
+
+      <ul class="plan-list">
+        <li>Up to 10 pages</li>
+        <li>Custom UI/UX design</li>
+        <li>Advanced SEO setup</li>
+        <li>Contact and enquiry forms</li>
+        <li>WhatsApp integration</li>
+        <li>Google Maps integration</li>
+        <li>Speed optimization</li>
+        <li>Delivery in up to 3 weeks</li>
+      </ul>
+
+      <a href="index.html#contact" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <div class="plan">
+      <h2>E-commerce & Premium Design</h2>
+      <div class="plan-price">₹80,499 <span>onwards</span></div>
+      <p class="plan-desc">
+        For businesses wanting to sell products online.
+      </p>
+
+      <ul class="plan-list">
+        <li>Up to 30 products</li>
+        <li>Product and category pages</li>
+        <li>Shopping cart and checkout</li>
+        <li>Payment gateway setup</li>
+        <li>Order management</li>
+        <li>Advanced SEO setup</li>
+        <li>Delivery from 3 weeks onwards</li>
+        <li>Custom features available</li>
+        <li>Maintenance and support available</li>
+      </ul>
+
+      <a href="index.html#contact" class="btn btn-primary">Get Started</a>
+    </div>
+
+  </section>
+
+  <div class="note">
+    Need a custom website or advanced features?<br>
+    <strong>Email: pujaeshwar@gmail.com</strong><br>
+    <strong>Call: +91 96663 91955</strong>
+  </div>
+
+</div>
+
+<script>
+/* INTRO CONTROL */
+
+const intro = document.getElementById("intro");
+const skip = document.getElementById("skipIntro");
+
+function closeIntro() {
+  if (!intro || intro.classList.contains("hide")) return;
+
+  intro.classList.add("hide");
+  document.body.classList.remove("intro-active");
+}
+
+skip.addEventListener("click", closeIntro);
+
+// Automatically finish the intro after approximately 8 seconds.
+const introTimer = setTimeout(closeIntro, 8000);
+
+/* BLUE PARTICLE ANIMATION */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+
+  particles = Array.from({length:65}, () => ({
+    x: Math.random()*window.innerWidth,
+    y: Math.random()*window.innerHeight,
+    radius: Math.random()*2+0.5,
+    speed: Math.random()*.5+.15,
+    opacity: Math.random()*.7+.2
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if(p.y < 0) {
+      p.y = window.innerHeight;
+      p.x = Math.random()*window.innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fillStyle = `rgba(125,210,255,${p.opacity})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#56c5ff";
+    ctx.fill();
+  });
+
+  animationFrame = requestAnimationFrame(drawParticles);
+}
+
+resizeCanvas();
+drawParticles();
+
+window.addEventListener("resize",resizeCanvas);
+
+/* Stop background animation after intro closes */
+
+const observer = new MutationObserver(() => {
+  if(intro.classList.contains("hide")) {
+    cancelAnimationFrame(animationFrame);
+    observer.disconnect();
+  }
+});
+
+observer.observe(intro,{attributes:true,attributeFilter:["class"]});
+</script>
+
+</body>
+</html>
